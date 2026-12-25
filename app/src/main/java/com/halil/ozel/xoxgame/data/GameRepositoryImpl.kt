@@ -1,7 +1,6 @@
 package com.halil.ozel.xoxgame.data
 
 import com.halil.ozel.xoxgame.domain.model.Board
-import com.halil.ozel.xoxgame.domain.model.Player
 import com.halil.ozel.xoxgame.domain.repository.GameRepository
 
 class GameRepositoryImpl : GameRepository {
@@ -9,14 +8,8 @@ class GameRepositoryImpl : GameRepository {
 
     override fun getBoard(): Board = board
 
-    override fun makeMove(row: Int, col: Int, player: Player): Board {
-        if (board.cell(row, col) != null) return board
-        val newCells = board.cells.mapIndexed { r, rowList ->
-            rowList.mapIndexed { c, cell ->
-                if (r == row && c == col) player else cell
-            }
-        }
-        board = Board(newCells)
+    override fun makeMove(row: Int, col: Int): Board {
+        board = board.play(row, col)
         return board
     }
 

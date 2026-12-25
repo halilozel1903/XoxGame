@@ -5,9 +5,16 @@
     <string name="restart">Restart</string>
     <string name="game_over">Game Over</string>
     <string name="draw_title">Draw</string>
-    <string name="winner_message">Winner: %1$s\nWould you like to play again?</string>
-    <string name="draw_message">It\'s a draw!\nWould you like to play again?</string>
+    <string name="winner_message">%1$s has three in a row.</string>
+    <string name="draw_message">The board is full and nobody has three in a row.</string>
     <string name="winner_status">Winner: %1$s</string>
     <string name="draw_status">It\'s a draw!</string>
     <string name="next_player">Next: %1$s</string>
+    <string name="show_board">Show board</string>
+    <string name="empty_cell">empty</string>
+    <string name="cell_description">Row %1$d, column %2$d, %3$s</string>
+    <plurals name="wins">
+        <item quantity="one">%d win</item>
+        <item quantity="other">%d wins</item>
+    </plurals>
 </resources>

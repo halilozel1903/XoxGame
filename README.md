@@ -1,84 +1,50 @@
 # XOX Game
 
-[![Kotlin](https://img.shields.io/badge/Kotlin-2.4.20-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org/)
-[![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-BOM%202026.08.00-4285F4?logo=jetpackcompose&logoColor=white)](https://developer.android.com/jetpack/compose)
-[![AGP](https://img.shields.io/badge/AGP-9.4.0-3DDC84?logo=android&logoColor=white)](https://developer.android.com/build/releases/gradle-plugin)
-[![API](https://img.shields.io/badge/API-26%2B-brightgreen.svg?logo=android)](https://android-arsenal.com/api?level=26)
+[![CI](https://github.com/halilozel1903/XoxGame/actions/workflows/ci.yml/badge.svg)](https://github.com/halilozel1903/XoxGame/actions/workflows/ci.yml)
+![Kotlin 2.5](https://img.shields.io/badge/Kotlin-2.5-7F52FF?logo=kotlin&logoColor=white)
+![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white)
+![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)
 
-A compact Tic-Tac-Toe client for Android. Two players share one device, take turns placing **X** and **O** on a 3×3 board, and the app reports a win, a draw, or the next player.
+Tic-tac-toe for two players on one phone, written in Kotlin with Jetpack Compose. The app is small on purpose: it shows how to split a game into rules, state and screen, and how to test each part.
+
+<!-- shots -->
 
 ## Features
 
-- Turn-based 3×3 gameplay with occupancy and end-game guards
-- Win detection for rows, columns, and both diagonals
-- Draw detection when the board is full with no winner
-- Restart from the board or from the end-of-game dialog
-- Material 3 theming, including dynamic color on Android 12+
-- Edge-to-edge layout with safe drawing insets
+- Two players take turns, X always starts
+- The three winning cells are highlighted
+- A score for X and O that is kept from game to game
+- Light and dark theme, with the colors of your wallpaper on Android 12 and newer
+- Every cell has a description, and TalkBack announces whose turn it is
 
-## Tech stack
-
-| Area | Choice |
-| --- | --- |
-| Language | Kotlin 2.4.20 |
-| UI | Jetpack Compose, Material 3 (`compose-bom:2026.08.00`) |
-| Architecture | Clean layers + MVVM (`StateFlow`, `ViewModel`) |
-| DI | Lightweight `AppModule` factory (no Hilt) |
-| Build | AGP 9.4.0, Gradle 9.6.0, JDK 17 |
-| SDK | `minSdk 26`, `targetSdk 36`, `compileSdk 37` |
-
-## Architecture
-
-```
-app/
-├── data/            In-memory GameRepository implementation
-├── di/              Use case and ViewModel factory wiring
-├── domain/
-│   ├── model/       Board, Player
-│   ├── repository/  GameRepository contract
-│   └── usecase/     GetBoard, MakeMove, ResetGame
-└── presentation/    Compose UI, UI state, GameViewModel
-```
+## How it works
 
 ```mermaid
 flowchart LR
-    UI[XoxGameScreen] --> VM[GameViewModel]
+    UI[XoxGameScreen] -->|tap| VM[GameViewModel]
     VM --> UC[Use cases]
     UC --> Repo[GameRepository]
-    Repo --> Board[Board rules]
+    Repo --> Board[Board]
+    VM -->|GameUiState| UI
 ```
 
-Game rules live on `Board` (winner, draw, occupancy). The ViewModel only maps those facts into `GameUiState`. The repository keeps a single in-memory board for the current session.
+| Package | Contents |
+| --- | --- |
+| [`domain`](app/src/main/java/com/halil/ozel/xoxgame/domain) | `Board` with all the rules, the repository interface and one use case per action |
+| [`data`](app/src/main/java/com/halil/ozel/xoxgame/data) | The repository that holds the current board in memory |
+| [`presentation`](app/src/main/java/com/halil/ozel/xoxgame/presentation) | `GameViewModel`, its state and the Compose screen |
+| [`di`](app/src/main/java/com/halil/ozel/xoxgame/di) | Creates the view model by hand, without a library |
 
-## Getting started
+[`Board`](app/src/main/java/com/halil/ozel/xoxgame/domain/model/Board.kt) is immutable and stores only the nine cells. Whose turn it is, who has won and whether it is a draw are calculated from them, so these facts can never disagree with what is on the screen.
 
-### Requirements
+## Run it
 
-- Android Studio with JDK 17
-- Android SDK 37 (compile) and a device or emulator on API 26+
-
-### Run
+Open the project in a current Android Studio and run the `app` configuration, or build it from the command line with JDK 21:
 
 ```bash
-git clone https://github.com/halilozel1903/XOXGame.git
-cd XOXGame
-./gradlew :app:assembleDebug
+git clone https://github.com/halilozel1903/XoxGame.git
+cd XoxGame
+./gradlew installDebug
 ```
 
-Install the debug APK from Android Studio (**Run**) or with `./gradlew :app:installDebug`.
-
-### Test
-
-```bash
-./gradlew :app:testDebugUnitTest
-```
-
-## Project notes
-
-- `XoxApp` is the launcher `ComponentActivity`. It applies `XoxGameTheme` and obtains `GameViewModel` through `AppModule.gameViewModelFactory`, so the ViewModel survives configuration changes.
-- Strings are in `app/src/main/res/values/strings.xml`.
-- Unit tests cover board outcomes and repository move/reset behavior.
-
-## License
-
-This project is provided as an open sample for learning Jetpack Compose and layered Android architecture.
+Run the tests of the rules, the repository and the view model with `./gradlew testDebugUnitTest`.
