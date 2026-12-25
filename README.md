@@ -7,7 +7,9 @@
 
 Tic-tac-toe for two players on one phone, written in Kotlin with Jetpack Compose. The app is small on purpose: it shows how to split a game into rules, state and screen, and how to test each part.
 
-<!-- shots -->
+| Next move | Three in a row | Finished board | Dark theme |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/turn.png" width="220" alt="Next move"> | <img src="docs/screenshots/win.png" width="220" alt="Three in a row"> | <img src="docs/screenshots/board.png" width="220" alt="Finished board"> | <img src="docs/screenshots/dark.png" width="220" alt="Dark theme"> |
 
 ## Features
 
