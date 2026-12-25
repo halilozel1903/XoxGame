@@ -12,17 +12,17 @@ class GameRepositoryImplTest {
     fun makeMovePlacesPlayerAndIgnoresOccupiedCells() {
         val repository = GameRepositoryImpl()
 
-        val afterFirst = repository.makeMove(0, 0, Player.X)
+        val afterFirst = repository.makeMove(0, 0)
         assertEquals(Player.X, afterFirst.cell(0, 0))
 
-        val afterIgnored = repository.makeMove(0, 0, Player.O)
-        assertEquals(Player.X, afterIgnored.cell(0, 0))
+        val afterIgnored = repository.makeMove(0, 0)
+        assertEquals(afterFirst, afterIgnored)
     }
 
     @Test
     fun resetGameClearsBoard() {
         val repository = GameRepositoryImpl()
-        repository.makeMove(1, 1, Player.O)
+        repository.makeMove(1, 1)
 
         val reset = repository.resetGame()
         assertNull(reset.cell(1, 1))

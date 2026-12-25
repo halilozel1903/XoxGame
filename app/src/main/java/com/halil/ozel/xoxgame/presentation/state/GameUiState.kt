@@ -5,8 +5,6 @@ import com.halil.ozel.xoxgame.domain.model.Player
 
 data class GameUiState(
     val board: Board,
-    val currentPlayer: Player,
-    val winner: Player? = null,
-    val isDraw: Boolean = false,
-    val isResetEnabled: Boolean = false
+    val wins: Map<Player, Int> = emptyMap(),
+    val isResultVisible: Boolean = false
 )

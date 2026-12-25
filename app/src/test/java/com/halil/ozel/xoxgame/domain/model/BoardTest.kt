@@ -59,5 +59,27 @@ class BoardTest {
         assertTrue(board.isFull)
     }
 
+    @Test
+    fun winningLineHoldsTheThreeCells() {
+        val board = boardOf(
+            listOf(Player.X, Player.X, Player.O),
+            listOf(Player.X, Player.O, null),
+            listOf(Player.O, null, null)
+        )
+        assertEquals(setOf(Cell(0, 2), Cell(1, 1), Cell(2, 0)), board.winningLine)
+        assertTrue(Board.empty().winningLine.isEmpty())
+    }
+
+    @Test
+    fun aWinOnTheLastFreeCellIsNotADraw() {
+        val board = boardOf(
+            listOf(Player.X, Player.O, Player.X),
+            listOf(Player.O, Player.X, Player.O),
+            listOf(Player.O, Player.X, Player.X)
+        )
+        assertEquals(Player.X, board.winner)
+        assertFalse(board.isDraw)
+    }
+
     private fun boardOf(vararg rows: List<Player?>) = Board(rows.toList())
 }
